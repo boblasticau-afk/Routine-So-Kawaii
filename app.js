@@ -224,8 +224,12 @@
       panel.innerHTML = `
         <h2>🌸 Bienvenue dans Ma routine</h2>
         <p>Connecte-toi pour retrouver tes routines sur tes appareils.</p>
-        <input id="auth-email" type="email" placeholder="Adresse e-mail"
-          autocomplete="email" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+        /* <input id="auth-email" type="email" placeholder="Adresse e-mail"
+          autocomplete="email" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;"> */
+
+          <input id="auth-email" type="text" placeholder="Identifiant"
+  autocomplete="username" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
+  
         <input id="auth-password" type="password" placeholder="Mot de passe"
           autocomplete="current-password" style="width:100%;padding:12px;margin:8px 0;box-sizing:border-box;">
         <button id="auth-login" style="padding:12px 20px;margin:6px;">Se connecter</button>
@@ -240,7 +244,7 @@
     $("auth-register").onclick = () => authenticate(true);
   }
 
-  async function authenticate(register) {
+  /* async function authenticate(register) {
     const email = $("auth-email").value.trim();
     const password = $("auth-password").value;
     const output = $("auth-message");
@@ -248,7 +252,7 @@
     if (!email || !password) {
       output.textContent = "Renseigne ton e-mail et ton mot de passe.";
       return;
-    }
+    } 
 
     output.textContent = "Connexion en cours…";
 
@@ -271,6 +275,45 @@
 
     } catch (error) {
       output.textContent = error.message;
+    }
+  }
+*/
+
+  
+  async function authenticate(register) {
+    const username = $("auth-email").value.trim().toLowerCase();
+    const password = $("auth-password").value;
+    const output = $("auth-message");
+
+    if (!username || !password) {
+      output.textContent = "Renseigne ton identifiant et ton mot de passe.";
+      return;
+    }
+
+    output.textContent = "Connexion en cours…";
+
+    // Identifiant technique compatible avec Supabase
+    const email = username + "@ma-routine.local";
+
+    try {
+      const result = register
+        ? await supabaseClient.auth.signUp({ email, password })
+        : await supabaseClient.auth.signInWithPassword({ email, password });
+
+      if (result.error) throw result.error;
+
+      if (register && !result.data.session) {
+        output.textContent = "Compte créé, mais une confirmation est nécessaire.";
+        return;
+      }
+
+      currentUser = result.data.user;
+      output.textContent = "Connexion réussie !";
+      await startApp();
+
+    } catch (error) {
+      output.textContent = "Identifiant ou mot de passe incorrect.";
+      console.error(error);
     }
   }
 
