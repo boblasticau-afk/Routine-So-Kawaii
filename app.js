@@ -90,6 +90,14 @@ async function connectSupabase() {
     $("print-tasks").innerHTML=r.tasks.map(([emoji,label])=>`<div class="print-task"><span class="pemoji">${esc(emoji)}</span><span>${esc(label)}</span><span class="print-box"></span></div>`).join("");
     window.print();
   });
-  applyTheme();renderMenu();renderRoutine();renderTodos();fillRoutineSelects();
+  // applyTheme();renderMenu();renderRoutine();renderTodos();fillRoutineSelects();
+  connectSupabase();
+
+applyTheme();
+renderMenu();
+renderRoutine();
+renderTodos();
+fillRoutineSelects();
+  
   if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
 })();
