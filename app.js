@@ -14,7 +14,13 @@ async function connectSupabase() {
       config.supabaseAnonKey
     );
 
-    console.log("Supabase connecté !");
+    // console.log("Supabase connecté !");
+
+    document.body.insertAdjacentHTML(
+  "afterbegin",
+  '<div style="background:#d1fae5;color:#065f46;padding:12px;text-align:center;font-weight:bold;">✅ Supabase initialisé !</div>'
+);
+    
   } catch (error) {
     console.error("Erreur Supabase :", error);
   }
