@@ -14,6 +14,18 @@ async function connectSupabase() {
       config.supabaseAnonKey
     );
 
+    const { data, error } = await supabaseClient
+  .from("routines")
+  .select("id")
+  .limit(1);
+
+if (error) throw error;
+
+document.body.insertAdjacentHTML(
+  "afterbegin",
+  '<div style="background:#d1fae5;color:#065f46;padding:12px;text-align:center;font-weight:bold;">✅ Lecture Supabase réussie !</div>'
+);
+
     // console.log("Supabase connecté !");
 
     document.body.insertAdjacentHTML(
