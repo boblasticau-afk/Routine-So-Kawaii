@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#927ac8">
+  <meta name="description" content="Une application familiale pour organiser les routines et les petites tâches.">
+  <title>Ma routine</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">MON PETIT ESPACE</p>
+        <h1><span id="brand-symbol">🌸</span> Ma routine</h1>
+        <p>Je m’organise à ma façon.</p>
+      </div>
+      <nav class="tabs" aria-label="Navigation principale">
+        <button class="tab active" data-view="child">🌈 Mon espace</button>
+        <button class="tab" data-view="parent">⚙️ Espace parent</button>
+      </nav>
+    </header>
+
+    <section id="child-view" class="view">
+      <div class="section-heading">
+        <div><h2>Qu’est-ce qu’on fait ?</h2><p>Choisis ta routine ou consulte tes petites missions.</p></div>
+      </div>
+      <div id="routine-menu" class="routine-grid"></div>
+
+      <section class="panel routine-panel" aria-live="polite">
+        <div class="routine-title">
+          <div><p class="eyebrow" id="routine-kicker">MA ROUTINE</p><h2 id="routine-name"></h2></div>
+          <span id="routine-emoji" class="big-emoji" aria-hidden="true"></span>
+        </div>
+        <div class="progress-label"><span id="progress-label">0 étape terminée</span><strong id="progress-percent">0 %</strong></div>
+        <div class="progress"><div id="progress-bar"></div></div>
+        <div id="task-list" class="task-list"></div>
+        <p id="finished-message" class="success-message" hidden>🎉 Bravo ! Tu as terminé cette routine !</p>
+        <button id="reset-routine" class="button secondary">↻ Recommencer cette routine</button>
+      </section>
+
+      <section class="panel todo-panel">
+        <div class="routine-title">
+          <div><p class="eyebrow">MES PETITES MISSIONS</p><h2>📝 Ma to-do list</h2></div>
+          <span class="tag">À mon rythme</span>
+        </div>
+        <form id="todo-form" class="todo-form">
+          <label class="sr-only" for="todo-input">Nouvelle tâche</label>
+          <input id="todo-input" maxlength="100" placeholder="Ajouter une tâche…" required>
+          <label class="sr-only" for="todo-period">Quand ?</label>
+          <select id="todo-period">
+            <option>Aujourd’hui</option><option>Cette semaine</option><option>Plus tard</option>
+          </select>
+          <button class="button" type="submit">Ajouter</button>
+        </form>
+        <div id="todo-lists" class="todo-lists"></div>
+      </section>
+      <p class="gentle-note">💬 Tu peux demander de l’aide. Tu n’as pas besoin de tout faire parfaitement.</p>
+    </section>
+
+    <section id="parent-view" class="view" hidden>
+      <div class="section-heading"><div><h2>Atelier des routines</h2><p>Construisez le quotidien ensemble.</p></div></div>
+      <section class="panel">
+        <h3>🎨 Personnaliser notre univers</h3>
+        <div class="settings-grid">
+          <label>Couleur principale
+            <select id="theme-select">
+              <option value="#927ac8">Lavande</option><option value="#4d9d89">Sauge</option>
+              <option value="#d58a70">Pêche</option><option value="#648ebc">Bleu doux</option>
+              <option value="#c28caa">Rose poudré</option>
+            </select>
+          </label>
+          <label>Mon symbole préféré <input id="symbol-input" maxlength="4" value="🌸"></label>
+          <button id="save-theme" class="button">Appliquer mon style</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h3>🧩 Modifier une routine</h3>
+        <label>Choisir la routine<select id="edit-routine-select"></select></label>
+        <div id="editor-list" class="editor-list"></div>
+        <div class="editor-actions">
+          <button id="add-task" class="button secondary">＋ Ajouter une étape</button>
+          <button id="save-tasks" class="button">Enregistrer cette routine</button>
+        </div>
+        <p class="help">Les exemples sont à adapter avec votre enfant. Une routine courte est souvent plus facile à suivre.</p>
+      </section>
+
+      <section class="panel">
+        <h3>🖨️ Fabriquer une affiche</h3>
+        <label>Routine à imprimer<select id="print-select"></select></label>
+        <button id="print-button" class="button print-button">Imprimer / Enregistrer en PDF</button>
+        <p class="help">L’affiche reprend les étapes enregistrées pour la routine choisie.</p>
+      </section>
+
+      <section class="panel">
+        <h3>🧠 Notre règle d’or</h3>
+        <p class="help">On ajuste la routine quand elle ne fonctionne pas. L’objectif est l’autonomie, pas la perfection.</p>
+      </section>
+    </section>
+
+    <section id="print-area" aria-hidden="true">
+      <header class="print-header"><div id="print-symbol">🌸</div><h1 id="print-title">Ma routine</h1><p>Je fais les choses à mon rythme.</p></header>
+      <div id="print-tasks"></div>
+      <p class="print-footer">✨ Chaque petit pas compte !</p>
+    </section>
+    <footer class="footer">Ma routine · Les données restent sur cet appareil dans cette version.</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

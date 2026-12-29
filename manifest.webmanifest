@@ -1,0 +1,9 @@
+{
+  "name": "Ma routine",
+  "short_name": "Ma routine",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f7fa",
+  "theme_color": "#927ac8",
+  "icons": []
+}
