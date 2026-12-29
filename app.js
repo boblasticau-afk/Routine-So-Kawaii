@@ -1,6 +1,25 @@
 (() => {
   "use strict";
   const STORAGE_KEY = "ma-routine-v1";
+
+  let supabaseClient = null;
+
+async function connectSupabase() {
+  try {
+    const response = await fetch("/api/config.js");
+    const config = await response.json();
+
+    supabaseClient = window.supabase.createClient(
+      config.supabaseUrl,
+      config.supabaseAnonKey
+    );
+
+    console.log("Supabase connecté !");
+  } catch (error) {
+    console.error("Erreur Supabase :", error);
+  }
+}
+  
   const defaults = [
     {id:"morning",name:"Matin avant l’école",emoji:"🌞",tasks:[["🛏️","Je me lève et je fais mon lit"],["🚽","Je vais aux toilettes"],["👕","Je m’habille"],["🥐","Je prends mon petit-déjeuner"],["🪥","Je me brosse les dents"],["🎒","Je vérifie mon cartable"]]},
     {id:"return",name:"Retour de l’école",emoji:"🏡",tasks:[["👟","Je range mes chaussures et mon manteau"],["🎒","Je pose mon cartable"],["🍎","Je prends mon goûter"],["📚","Je regarde s’il y a des devoirs"],["🎨","Je profite de mon temps libre"]]},
