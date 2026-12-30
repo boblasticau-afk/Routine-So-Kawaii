@@ -15,6 +15,20 @@ button{cursor:pointer}
 .tab,.button,.secondary{border-radius:12px;padding:10px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:650}
 .tab.active,.button{background:var(--accent);border-color:var(--accent);color:white}
 .view{display:grid;gap:16px}
+[hidden]{display:none!important}
+.task-list{display:grid;gap:0}
+.task{display:flex;align-items:center;gap:11px;padding:12px 5px;border-bottom:1px solid var(--line);cursor:pointer}
+.task:last-child{border-bottom:0}
+.task input[type="checkbox"],.todo-item input[type="checkbox"]{width:20px;height:20px;flex:none;accent-color:var(--accent);margin:0}
+.task-emoji{font-size:23px;width:32px;text-align:center;flex:none}
+.task-text{font-size:15px;font-weight:550}
+.task-text.done{text-decoration:line-through;color:var(--muted)}
+.todo-group{display:grid;gap:4px}
+.todo-group h4{margin:0 0 5px;font-size:14px}
+.todo-item{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.todo-item span{flex:1;font-size:14px}
+.todo-item span.done{text-decoration:line-through;color:var(--muted)}
+.signout-button{display:block;margin:18px auto 0}
 .section-heading h2{margin:0;font-size:23px}
 .section-heading p{margin:4px 0 0;color:var(--muted);font-size:14px}
 .routine-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
@@ -31,13 +45,7 @@ button{cursor:pointer}
 .progress{height:9px;border-radius:20px;background:var(--panel);overflow:hidden}
 .progress div{height:100%;width:0;background:var(--accent);transition:width .2s}
 .task-list{margin:10px 0}
-.task{display:flex;align-items:center;gap:11px;padding:12px 5px;border-bottom:1px solid var(--line)}
-.task:last-child{border-bottom:0}
-.tick{width:27px;height:27px;flex:none;border:2px solid #d5d0df;border-radius:9px;background:white;color:white;display:grid;place-items:center;padding:0}
-.tick.done{background:var(--accent);border-color:var(--accent)}
-.task-emoji{font-size:23px;width:32px;text-align:center;flex:none}
-.task-text{font-size:15px}
-.task-text.done{text-decoration:line-through;color:var(--muted)}
+
 .button{display:inline-flex;justify-content:center;align-items:center;gap:5px}
 .secondary{background:var(--panel);color:var(--ink)}
 .success-message{background:#edf7f1;border-radius:12px;padding:12px;text-align:center;color:#276b4a;font-weight:650}
