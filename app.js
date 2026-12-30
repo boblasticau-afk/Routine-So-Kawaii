@@ -290,7 +290,10 @@
       await loadData();
 
       $("child-view").hidden = false;
-      $("parent-view").hidden = false;
+      $("parent-view").hidden = true;
+      document.querySelectorAll("[data-view]").forEach(button => {
+        button.classList.toggle("active", button.dataset.view === "child");
+      });
 
       applyTheme();
       renderMenu();
@@ -300,6 +303,7 @@
 
       const signout = document.createElement("button");
       signout.textContent = "Déconnexion";
+      signout.className = "secondary signout-button";
       signout.onclick = async () => {
         await supabaseClient.auth.signOut();
       };
@@ -533,8 +537,9 @@
 
     state.routines.forEach(r => {
       const button = document.createElement("button");
-      button.textContent = `${r.emoji} ${r.name}`;
-      button.classList.toggle("active", active === r.id);
+      button.className = "routine-card";
+      button.classList.toggle("selected", active === r.id);
+      button.innerHTML = `<span class="emoji">${esc(r.emoji)}</span><strong>${esc(r.name)}</strong>`;
       button.onclick = () => {
         active = r.id;
         renderMenu();
@@ -561,11 +566,11 @@
       if (done) completed++;
 
       const item = document.createElement("label");
-      item.className = "task-item";
+      item.className = "task";
       item.innerHTML = `
-        <input type="checkbox" ${done ? "checked" : ""}>
-        <span>${esc(task.emoji)}</span>
-        <span>${esc(task.label)}</span>
+        <input type="checkbox" ${done ? "checked" : ""} aria-label="${esc(task.label)}">
+        <span class="task-emoji" aria-hidden="true">${esc(task.emoji)}</span>
+        <span class="task-text${done ? " done" : ""}">${esc(task.label)}</span>
       `;
 
       item.querySelector("input").onchange = async event => {
@@ -605,7 +610,8 @@
 
     ["today", "week", "later"].forEach(period => {
       const section = document.createElement("section");
-      const heading = document.createElement("h3");
+      section.className = "todo-group";
+      const heading = document.createElement("h4");
       heading.textContent = periodFr(period);
       section.append(heading);
 
@@ -613,11 +619,11 @@
         .filter(t => t.period === period)
         .forEach(todo => {
           const label = document.createElement("label");
-          label.style.display = "block";
+          label.className = "todo-item";
           label.innerHTML = `
-            <input type="checkbox" ${todo.is_done ? "checked" : ""}>
-            <span>${esc(todo.title)}</span>
-            <button type="button" aria-label="Supprimer">✕</button>
+            <input type="checkbox" ${todo.is_done ? "checked" : ""} aria-label="${esc(todo.title)}">
+            <span class="${todo.is_done ? "done" : ""}">${esc(todo.title)}</span>
+            <button type="button" class="icon-button" aria-label="Supprimer">✕</button>
           `;
 
           label.querySelector("input").onchange = async event => {
@@ -680,7 +686,7 @@
 
     r.tasks.forEach((task, index) => {
       const row = document.createElement("div");
-      row.style.cssText = "display:flex;gap:8px;margin:8px 0;align-items:center;";
+      row.className = "edit-row";
       row.innerHTML = `
         <input class="task-emoji" value="${esc(task.emoji)}" maxlength="8" style="width:55px;">
         <input class="task-label" value="${esc(task.label)}" style="flex:1;min-width:0;">
